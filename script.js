@@ -4,7 +4,7 @@ import { db } from "./firebase.js";
 import {
     collection,
     addDoc,
-    getDocs,
+    onSnapshot,
     deleteDoc,
     doc,
     updateDoc,
@@ -123,31 +123,22 @@ taskForm.addEventListener("submit", async (event) => {
 // ===============================
 // READ TASKS
 // ===============================
-// Retrieves all tasks from the Firestore database
-// and loads them into the application interface.
+// Listens for real-time changes in Firestore.
+// The application automatically updates when data changes.
+function loadTasks(){
 
-async function loadTasks(){
-
-
-    taskList.innerHTML = "";
+    onSnapshot(tasksCollection, (snapshot)=>{
 
 
-    tasks = [];
+        tasks = [];
 
 
-    try{
-
-
-        const querySnapshot = await getDocs(tasksCollection);
-
-
-
-        querySnapshot.forEach((document)=>{
+        snapshot.forEach((document)=>{
 
 
             tasks.push({
 
-                id:document.id,
+                id: document.id,
 
                 ...document.data()
 
@@ -157,21 +148,14 @@ async function loadTasks(){
         });
 
 
-
         displayTasks();
 
 
-    }
-
-
-    catch(error){
-
-        console.error("Error loading tasks:",error);
-
-    }
+    });
 
 
 }
+
 
 
 
