@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>☁ Cloud Task Manager</h1>
+
+        <p>
+            Manage your tasks anywhere using Firebase Cloud Database.
+        </p>
+
+    </header>
+
+    <section class="card">
+
+        <h2>New Task</h2>
+
+        <form id="taskForm">
+
+            <div class="input-group">
+
+                <label>Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Task title"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Description</label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                    placeholder="Task description"
+                ></textarea>
+
+            </div>
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label>Priority</label>
+
+                    <select id="priority">
+
+                        <option value="High">High</option>
+
+                        <option value="Medium">Medium</option>
+
+                        <option value="Low">Low</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitButton">
+
+                Add Task
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="card">
+
+        <div class="task-header">
+
+            <h2>Your Tasks</h2>
+
+            <span id="taskCount">0 Tasks</span>
+
+        </div>
+
+        <div id="taskList">
+
+            <div class="empty">
+
+                No tasks yet.
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
